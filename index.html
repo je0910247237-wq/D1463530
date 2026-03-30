@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="那年夏天的相遇 — 一段校園戀愛互動故事，由你的選擇決定結局。">
+  <title>那年夏天的相遇 — 互動戀愛故事</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <div id="app">
+    <!-- 首頁 -->
+    <div id="title-screen" class="screen active">
+      <div class="card title-card">
+        <div class="title-icon">🌸</div>
+        <h1>那年夏天的相遇</h1>
+        <p class="subtitle">一段校園戀愛互動故事</p>
+        <div class="divider"></div>
+        <p class="intro-text">
+          開學的第一天，命運在銀杏樹下悄悄展開。<br>
+          每一次選擇，都會帶你走向不同的故事結局。<br>
+          準備好了嗎？
+        </p>
+        <button id="start-btn" class="btn btn-primary" onclick="startGame()">
+          <span>開始故事</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <p class="hint-text">共有 4 種不同結局等你探索 ✨</p>
+      </div>
+    </div>
+
+    <!-- 故事畫面 -->
+    <div id="story-screen" class="screen">
+      <div class="card story-card">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div id="story-header" class="story-header">
+          <span id="chapter-label" class="chapter-label">第一章</span>
+        </div>
+        <div id="story-text" class="story-text"></div>
+        <div class="divider"></div>
+        <div id="choices" class="choices"></div>
+      </div>
+    </div>
+
+    <!-- 結局畫面 -->
+    <div id="ending-screen" class="screen">
+      <div class="card ending-card">
+        <div id="ending-icon" class="ending-icon"></div>
+        <h2 id="ending-title" class="ending-title"></h2>
+        <div id="ending-subtitle" class="ending-subtitle"></div>
+        <div class="divider"></div>
+        <p id="ending-text" class="ending-text"></p>
+        <canvas id="ending-canvas"></canvas>
+        <button class="btn btn-primary" onclick="restartGame()">
+          <span>🔄 重新開始故事</span>
+        </button>
+        <p class="hint-text">試試不同的選擇，發現其他結局吧！</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
